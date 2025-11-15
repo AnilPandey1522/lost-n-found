@@ -1,0 +1,67 @@
+/* src/components/Footer.css */
+
+.footer {
+  background-color: #242424; /* Dark background */
+  color: #ffffff;
+  padding: 40px 20px 20px;
+  margin-top: 40px; /* Add space above the footer */
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap; /* Allows columns to stack on small screens */
+  justify-content: space-between;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding-bottom: 20px;
+  gap: 20px; /* Adds space between columns */
+}
+
+.footer-column {
+  flex: 1; /* Each column takes equal space */
+  min-width: 250px; /* Prevents columns from getting too narrow */
+  padding: 0 10px;
+}
+
+.footer-column h3 {
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #555;
+  padding-bottom: 5px;
+}
+
+.footer-column p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #ccc;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin-bottom: 10px;
+}
+
+.footer-links a {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s ease-in-out;
+}
+
+.footer-links a:hover {
+  color: #007bff; /* Blue hover */
+}
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid #444;
+  padding-top: 20px;
+  margin-top: 20px;
+  font-size: 0.8rem;
+  color: #aaa;
+}

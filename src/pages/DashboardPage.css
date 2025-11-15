@@ -1,0 +1,108 @@
+/* src/pages/DashboardPage.css */
+
+.dashboard-container {
+  width: 100%;
+}
+
+/* Header */
+.dashboard-header {
+  display: flex;
+  flex-wrap: wrap; /* Stack on small screens */
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffffff;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2rem;
+  gap: 1.5rem;
+}
+
+.dashboard-header h2 {
+  font-size: 1.8rem;
+  color: #242424;
+  margin: 0;
+}
+
+.dashboard-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.dash-btn {
+  padding: 10px 20px;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  transition: all 0.2s ease-in-out;
+}
+
+.dash-btn.primary {
+  background-color: #007bff;
+  color: white;
+}
+.dash-btn.primary:hover {
+  background-color: #0056b3;
+}
+
+.dash-btn.secondary {
+  background-color: #f0f0f0;
+  color: #333;
+  border: 1px solid #ddd;
+}
+.dash-btn.secondary:hover {
+  background-color: #e9e9e9;
+}
+
+/* Content Section */
+.dashboard-content {
+  background-color: #ffffff;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.dashboard-content h3 {
+  font-size: 1.5rem;
+  color: #333;
+  margin-bottom: 1.5rem;
+}
+
+/* Tabs */
+.dashboard-tabs {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid #eee;
+}
+
+.tab-btn {
+  padding: 10px 15px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #555;
+  background-color: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.tab-btn:hover {
+  color: #007bff;
+}
+
+.tab-btn.active {
+  color: #007bff;
+  border-bottom: 3px solid #007bff;
+}
+
+/* Empty State */
+.empty-message {
+  color: #777;
+  font-size: 1.1rem;
+  text-align: center;
+  padding: 3rem;
+  grid-column: 1 / -1; /* Make it span the full grid */
+}
