@@ -2,17 +2,15 @@
 
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import FormField from '../components/FormField.jsx'; // Import our new component
-import './AuthForm.css'; // Import the shared CSS
+import FormField from '../components/FormField.jsx'; 
+import './AuthForm.css'; // Make sure this imports the updated CSS
 
 function LoginPage() {
-  // Use 'useState' to manage form data
   const [formData, setFormData] = useState({
     email: '',
     password: '',
   });
 
-  // Handle changes in the input fields
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData(prevState => ({
@@ -21,18 +19,22 @@ function LoginPage() {
     }));
   };
 
-  // Handle form submission
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Later, we'll send this data to our backend
+    // This is where you would call your backend API
     console.log('Login Form Data:', formData);
-    // For now, just log it to the console
   };
 
   return (
     <div className="auth-container">
       <div className="auth-form-box">
-        <h1 className="auth-title">Login</h1>
+        
+        {/* Header Section */}
+        <div className="auth-header">
+          <h1 className="auth-title">Welcome Back</h1>
+          <p className="auth-subtitle">Enter your details to sign in to your account</p>
+        </div>
+        
         <form className="auth-form" onSubmit={handleSubmit}>
           
           <FormField
@@ -40,7 +42,7 @@ function LoginPage() {
             type="email"
             id="email"
             name="email"
-            placeholder="Enter your email address"
+            placeholder="name@example.com"
             value={formData.email}
             onChange={handleChange}
           />
@@ -50,7 +52,7 @@ function LoginPage() {
             type="password"
             id="password"
             name="password"
-            placeholder="Enter your password"
+            placeholder="••••••••"
             value={formData.password}
             onChange={handleChange}
           />
@@ -60,12 +62,13 @@ function LoginPage() {
           </div>
           
           <button type="submit" className="auth-button">
-            Login
+            Sign In
           </button>
 
         </form>
+
         <div className="auth-links">
-          <p>Need an account? <Link to="/signup">Sign Up</Link></p>
+          <p>Don't have an account? <Link to="/signup">Sign up</Link></p>
         </div>
       </div>
     </div>

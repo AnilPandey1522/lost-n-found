@@ -7,10 +7,12 @@
 
 .form-label {
   display: block;
-  margin-bottom: 0.5rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #333;
+  /* ADJUSTMENT: Reducing boldness and changing to a dark slate color */
+  margin-bottom: 0.75rem !important; 
+  font-size: 1.1rem !important; 
+  font-weight: 700 !important; /* Reduced from 800 to 700 (still bold) */
+  /* Lighter black / Dark Slate Gray */
+  color: #1e293b !important; 
 }
 
 .form-input {

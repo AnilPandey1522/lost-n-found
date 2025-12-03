@@ -1,8 +1,8 @@
 // src/pages/ContactPage.jsx
 
 import React, { useState } from 'react';
-import FormField from '../components/FormField.jsx'; // Reusing
-import './ContactPage.css'; // We'll create this
+import FormField from '../components/FormField.jsx'; 
+import './ContactPage.css'; 
 
 function ContactPage() {
   const [formData, setFormData] = useState({
@@ -20,79 +20,109 @@ function ContactPage() {
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log('Feedback Form Data:', formData);
-    // In a real app, you'd send this to a backend or email service
-    alert('Thank you for your feedback!');
-    setFormData({ name: '', email: '', subject: '', message: '' }); // Clear form
+    // NOTE: alert() replaced with console message, assuming a modal is not required yet.
+    console.log('Form submission simulated: Thank you for your feedback!'); 
+    setFormData({ name: '', email: '', subject: '', message: '' }); 
   };
 
   return (
     <div className="contact-container">
-      <div className="contact-card">
-        <h1 className="contact-title">Contact Us</h1>
-        <p className="contact-subtitle">
-          Have a question or some feedback? Get in touch with us.
-        </p>
-        
-        <div className="contact-content-wrapper">
+      
+      {/* Hero Section */}
+      <div className="contact-hero">
+        <div className="contact-hero-content">
+          <h1>Get in Touch</h1>
+          <p>We'd love to hear from you. Here's how you can reach us.</p>
+        </div>
+      </div>
+
+      <div className="contact-content-wrapper">
+        <div className="contact-card">
           
-          {/* Column 1: Contact Info */}
-          <div className="contact-info">
-            <h3>Get in Touch</h3>
-            <p>
-              We're here to help. You can reach us via email, phone, or by
-              visiting our office (if you're in the neighborhood!).
+          {/* Left Column: Contact Info (Dark/Gradient) */}
+          <div className="contact-info-panel">
+            <h3>Contact Information</h3>
+            <p className="contact-desc">
+              Fill up the form and our team will get back to you within 24 hours.
             </p>
+            
             <ul className="info-list">
-              <li><strong>Email:</strong> LostNFound@gmail.com</li>
-              <li><strong>Phone:</strong> +011 1123 1234</li>
-              <li><strong>Address:</strong> 123 Main Street, Anytown, 12345</li>
+              <li className="info-item">
+                <span className="icon">📧</span>
+                <div className="details">
+                  <span>Email</span>
+                  <a href="mailto:support@lostnfound.com">support@lostnfound.com</a>
+                </div>
+              </li>
+              <li className="info-item">
+                <span className="icon">📞</span>
+                <div className="details">
+                  <span>Phone</span>
+                  <a href="tel:+9779725675215">+9779725675215</a>
+                </div>
+              </li>
+              <li className="info-item">
+                <span className="icon">📍</span>
+                <div className="details">
+                  <span>Address</span>
+                  <p>Baneshwor, Kathmandu, Nepal</p>
+                </div>
+              </li>
             </ul>
+
+            {/* Decorative Circle */}
+            <div className="decorative-circle small"></div>
+            <div className="decorative-circle big"></div>
           </div>
 
-          {/* Column 2: Feedback Form */}
+          {/* Right Column: Feedback Form (White) */}
           <div className="contact-form-section">
-            <h3>Send us a Message</h3>
             <form className="contact-form" onSubmit={handleSubmit}>
-              <FormField
-                label="Your Name"
-                type="text"
-                id="name"
-                name="name"
-                placeholder="John Doe"
-                value={formData.name}
-                onChange={handleChange}
-              />
-              <FormField
-                label="Your Email"
-                type="email"
-                id="email"
-                name="email"
-                placeholder="john.doe@example.com"
-                value={formData.email}
-                onChange={handleChange}
-              />
+              <div className="form-grid">
+                <FormField
+                  label="Your Name"
+                  type="text"
+                  id="name"
+                  name="name"
+                  placeholder="John Doe"
+                  value={formData.name}
+                  onChange={handleChange}
+                />
+                <FormField
+                  label="Your Email"
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="john@example.com"
+                  value={formData.email}
+                  onChange={handleChange}
+                />
+              </div>
+              
               <FormField
                 label="Subject"
                 type="text"
                 id="subject"
                 name="subject"
-                placeholder="e.g., 'Feedback on Search', 'Partnership Inquiry'"
+                placeholder="How can we help?"
                 value={formData.subject}
                 onChange={handleChange}
               />
+              
               <div className="form-field">
                 <label htmlFor="message" className="form-label">Message</label>
                 <textarea
                   id="message"
                   name="message"
                   className="form-input"
-                  placeholder="Your message or feedback..."
+                  placeholder="Tell us about your lost item or experience..."
                   value={formData.message}
                   onChange={handleChange}
-                  rows="6"
+                  rows="5"
                   required
                 ></textarea>
               </div>
+              
               <button type="submit" className="contact-submit-btn">
                 Send Message
               </button>

@@ -2,8 +2,8 @@
 
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import FormField from '../components/FormField.jsx'; // Reusing our component
-import './AuthForm.css'; // Reusing our CSS
+import FormField from '../components/FormField.jsx'; 
+import './AuthForm.css'; // Uses the shared Aurora background
 
 function SignUpPage() {
   const [formData, setFormData] = useState({
@@ -23,20 +23,23 @@ function SignUpPage() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Simple frontend validation
     if (formData.password !== formData.confirmPassword) {
       console.error("Passwords do not match!");
-      // We'll show a real error message to the user later
       return; 
     }
-    // Later, we'll send this to our backend
     console.log('Sign Up Form Data:', formData);
   };
 
   return (
     <div className="auth-container">
       <div className="auth-form-box">
-        <h1 className="auth-title">Create Account</h1>
+        
+        {/* Header Section */}
+        <div className="auth-header">
+          <h1 className="auth-title">Create Account</h1>
+          <p className="auth-subtitle">Join the community and start helping others</p>
+        </div>
+
         <form className="auth-form" onSubmit={handleSubmit}>
           
           <FormField
@@ -54,7 +57,7 @@ function SignUpPage() {
             type="email"
             id="email"
             name="email"
-            placeholder="Enter your email address"
+            placeholder="name@example.com"
             value={formData.email}
             onChange={handleChange}
           />
@@ -80,12 +83,13 @@ function SignUpPage() {
           />
           
           <button type="submit" className="auth-button">
-            Create Account
+            Get Started
           </button>
 
         </form>
+
         <div className="auth-links">
-          <p>Already have an account? <Link to="/login">Login</Link></p>
+          <p>Already have an account? <Link to="/login">Sign in</Link></p>
         </div>
       </div>
     </div>
